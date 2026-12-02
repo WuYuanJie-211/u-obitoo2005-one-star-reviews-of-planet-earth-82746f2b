@@ -1,11 +1,14 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 
-const LINE: string = "★☆☆☆☆ Earth: 71% water, none of it drinkable. I asked for a refund and the manager replied: 'Have you tried boiling the ocean?'";
+const LINE: string = "★☆☆☆☆ 71% water, not one drop fit to drink, and the 3pm sun left me with a rash. Support closed my case with: 'Just move indoors.'";
 
 if (LINE.length >= 160) {
-  throw new Error("line must be under 160 characters, got " + LINE.length);
+  console.error("LINE too long: " + LINE.length + " chars (limit under 160)");
+  console.error(LINE);
+  process.exit(1);
 }
+console.log("entry line (" + LINE.length + " chars): " + LINE);
 if (LINE !== LINE.trim() || LINE.includes("\n")) {
   throw new Error("line must be a single line with no surrounding whitespace");
 }
